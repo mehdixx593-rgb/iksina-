@@ -1,0 +1,109 @@
+/* Admin panel */
+.loading { padding: 40px; text-align: center; color: var(--color-muted); }
+.muted { color: var(--color-muted); }
+
+.admin-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 5%; background: linear-gradient(90deg, #0b5cab, #087a5a); color: #fff; }
+.admin-header strong { font-size: 20px; }
+.admin-header .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.admin-header a { color: #fff; }
+
+.admin-main { max-width: 1000px; margin: 0 auto; padding: 20px 5% 60px; }
+.tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 18px; }
+.tabs button { min-height: 44px; padding: 8px 18px; border: 1px solid var(--color-border); border-radius: 22px; background: var(--color-card); color: var(--color-text); font: inherit; font-weight: 700; cursor: pointer; }
+.tabs button[aria-current="page"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.panel { padding: 20px; margin-bottom: 20px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 14px; }
+.panel h1, .panel h2 { margin: 0 0 6px; font-size: 22px; }
+.panel .intro { margin: 0 0 16px; color: var(--color-muted); }
+
+.auth-card { max-width: 440px; margin: 8vh auto; padding: 24px; display: grid; gap: 14px; background: var(--color-card); border: 1px solid var(--color-border); border-radius: 16px; }
+.auth-card h1 { margin: 0; font-size: 24px; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-grid .full { grid-column: 1 / -1; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* product list */
+.rows { display: grid; gap: 12px; }
+.row-card { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid var(--color-border); border-radius: 12px; }
+.row-card img, .row-card .no-photo { flex: none; width: 76px; height: 76px; border-radius: 9px; object-fit: cover; background: var(--color-border); }
+.row-info { flex: 1; min-width: 0; }
+.row-info strong { display: block; overflow-wrap: anywhere; }
+.row-info small { color: var(--color-muted); }
+.empty { padding: 24px; text-align: center; color: var(--color-muted); border: 1px dashed var(--color-border); border-radius: 12px; }
+
+/* photo editor */
+.photo-box { padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; }
+.photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; margin-top: 12px; }
+.photo { padding: 8px; border: 1px solid var(--color-border); border-radius: 10px; background: var(--color-bg); min-width: 0; }
+.photo.main { border: 2px solid var(--color-primary-text); }
+.photo img { width: 100%; height: 96px; object-fit: cover; border-radius: 7px; }
+.photo small { display: block; margin: 5px 0; font-weight: 700; color: var(--color-muted); }
+.photo .btns { display: flex; flex-wrap: wrap; gap: 4px; }
+.photo button { min-width: 40px; min-height: 40px; padding: 4px 8px; border: 0; border-radius: 8px; background: var(--color-border); color: var(--color-text); font: inherit; font-size: 13px; cursor: pointer; }
+.photo button:disabled { opacity: 0.35; cursor: not-allowed; }
+.photo .remove { background: #fde8e6; color: #a3261c; }
+
+/* customer messages */
+.message { padding: 14px; border: 1px solid var(--color-border); border-radius: 12px; }
+.message header { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.message p { margin: 8px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .row-card { flex-wrap: wrap; }
+  .row-card .actions { width: 100%; }
+  .row-card .actions .btn { flex: 1; }
+}
+
+
+/* Owner-friendly upload and mobile layout */
+.admin-header { position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 12px rgba(0,0,0,.08); }
+.admin-header .row { min-width: 0; }
+.admin-main { width: min(100%, 1080px); }
+.tabs { padding-bottom: 4px; }
+.tabs button { min-height: 46px; }
+.panel { box-shadow: 0 4px 18px rgba(18,38,58,.035); }
+.photo-picker { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.photo-picker .hint { flex: 1 1 220px; margin: 0; color: var(--color-muted); font-size: 13px; }
+.btn-secondary { background: var(--color-border); color: var(--color-text); }
+.photo-box > strong { display: block; margin-bottom: 4px; }
+.photo-grid { grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); }
+.photo .btns button { flex: 1 1 auto; }
+.row-card { min-width: 0; }
+.row-card .actions { flex-wrap: nowrap; }
+.row-info small { display: block; line-height: 1.45; overflow-wrap: anywhere; }
+.form-grid { gap: 16px; }
+.field label { line-height: 1.4; }
+
+@media (max-width: 600px) {
+  .admin-header { padding: 10px 4%; }
+  .admin-header strong { font-size: 17px; }
+  .admin-header .row { gap: 7px; font-size: 13px; }
+  .admin-header .btn { min-height: 40px; padding: 6px 10px; }
+  .admin-main { padding: 14px 4% 40px; }
+  .tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .tabs button { width: 100%; min-width: 0; padding: 9px 8px; border-radius: 12px; font-size: 14px; }
+  .panel { padding: 15px; border-radius: 12px; }
+  .panel h1 { font-size: 21px; }
+  .row-card { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; }
+  .row-card img, .row-card .no-photo { width: 64px; height: 64px; }
+  .row-card .actions { grid-column: 1 / -1; width: 100%; }
+  .row-card .actions .btn { flex: 1; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photo img { height: 112px; }
+  .photo-picker { align-items: stretch; }
+  .photo-picker .btn { width: 100%; }
+  .actions.full { display: grid; grid-template-columns: 1fr; }
+  .actions.full .btn { width: 100%; }
+}
+
+@media (max-width: 380px) {
+  .admin-header { align-items: flex-start; }
+  .admin-header .row { width: 100%; justify-content: space-between; }
+  .photo .btns button { min-width: 34px; padding-inline: 5px; }
+}
+
+.products-heading { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 16px; }
+.products-heading .intro { margin-bottom: 0; }
+@media (max-width: 600px) { .products-heading { align-items: stretch; flex-direction: column; } .products-heading .btn { width: 100%; } }

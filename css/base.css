@@ -1,0 +1,98 @@
+/* Shared by the public site and the admin panel: colours, reset, buttons, forms. */
+:root {
+  --color-bg: #f6f9fc;
+  --color-card: #ffffff;
+  --color-text: #12263a;
+  --color-muted: #53657a;
+  --color-primary: #0b5cab;       /* backgrounds */
+  --color-primary-text: #0b5cab;  /* text and links on cards */
+  --color-accent: #8dc63f;
+  --color-border: #dde6ee;
+  --color-danger: #b3261e;
+  --color-ok: #176b32;
+  --color-focus: #0b5cab;
+
+  --font-main: system-ui, -apple-system, 'Segoe UI', 'Noto Sans Ethiopic', 'Nyala', sans-serif;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+  --transition: 0.2s ease;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #0b1622;
+    --color-card: #122234;
+    --color-text: #e8f0f7;
+    --color-muted: #a3b6c8;
+    --color-primary-text: #6db4ff;
+    --color-border: #22384e;
+    --color-danger: #ff8a7a;
+    --color-ok: #7fd39a;
+    --color-focus: #7db8ff;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 90px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-main);
+  line-height: 1.6;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+body.no-scroll { overflow: hidden; }
+
+img { max-width: 100%; display: block; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.skip-link {
+  position: absolute; left: 8px; top: -60px; z-index: 300;
+  background: var(--color-primary); color: #fff; padding: 10px 16px; border-radius: 8px; text-decoration: none; font-weight: 700;
+}
+.skip-link:focus { top: 8px; }
+
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Buttons: at least 44px tall so they are easy to tap */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 26px; border: 0; border-radius: 30px;
+  background: var(--color-accent); color: #10300a;
+  font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-primary { background: var(--color-primary); color: #fff; }
+.btn-ghost { background: var(--color-border); color: var(--color-text); }
+.btn-danger { background: var(--color-danger); color: #fff; }
+.btn-small { min-height: 40px; padding: 6px 16px; border-radius: 10px; font-size: 14px; }
+@media (hover: hover) { .btn:not(:disabled):hover { filter: brightness(1.06); } }
+
+/* Forms: 16px text stops iPhones from zooming in on focus */
+.field { display: grid; gap: 4px; }
+.field label { font-size: 14px; font-weight: 700; }
+.field .hint { color: var(--color-muted); font-size: 13px; margin: 0; }
+input, textarea, select {
+  width: 100%; min-height: 44px; padding: 10px 12px;
+  border: 1px solid var(--color-border); border-radius: var(--radius-sm);
+  background: var(--color-card); color: var(--color-text);
+  font: inherit; font-size: 16px;
+}
+textarea { resize: vertical; }
+
+.form-status { min-height: 1.5em; margin: 0; font-size: 14px; color: var(--color-muted); }
+.form-status.error { color: var(--color-danger); }
+.form-status.ok { color: var(--color-ok); font-weight: 700; }

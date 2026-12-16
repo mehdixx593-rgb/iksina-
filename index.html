@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Iksina Textile Wholesale | Quality Raw Fabrics</title>
+  <meta name="description" content="Iksina supplies long-roll raw fabrics to manufacturers, tailors and traders across Ethiopia.">
+  <meta name="theme-color" content="#0b5cab">
+  <meta property="og:title" content="Iksina Textile Wholesale">
+  <meta property="og:description" content="Quality unfinished textiles, delivered wholesale.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="/images/iksina-favicon.png">
+  <!-- When the site has its real address, add: <meta property="og:url" content="https://your-domain"> -->
+  <link rel="icon" type="image/png" href="/images/iksina-favicon.png">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/site.css">
+  <script type="module" src="/js/site.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="site-header">
+    <a href="#" class="logo-link" aria-label="Iksina home">
+      <img src="/images/iksina-logo.png" alt="" width="44" height="44">
+      <span>Iksina</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Main">
+      <a href="#products" data-i18n="nav1">Products</a>
+      <a href="#how" data-i18n="nav2">How it works</a>
+      <a href="#contact" data-i18n="nav3">Contact</a>
+    </nav>
+
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" id="btn-en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" id="btn-am" lang="am" aria-pressed="false">አማርኛ</button>
+    </div>
+    <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" data-i18n="menu">Menu</button>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <h1 data-i18n="h1">Quality unfinished textiles, delivered wholesale</h1>
+      <p data-i18n="sub">Iksina supplies long-roll raw fabrics to manufacturers, tailors and traders across the country.</p>
+      <a class="btn" href="#contact" data-i18n="cta">Request a quote</a>
+    </section>
+
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat card"><b>500+</b><span data-i18n="s1">Fabric types</span></div>
+        <div class="stat card"><b>12</b><span data-i18n="s2">Delivery regions</span></div>
+        <div class="stat card"><b>10K+</b><span data-i18n="s3">Meters shipped</span></div>
+        <div class="stat card"><b>24h</b><span data-i18n="s4">Quote response</span></div>
+      </div>
+
+      <section id="products">
+        <h2 class="section-title" data-i18n="nav1">Products</h2>
+        <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+        <div class="products-grid" id="product-grid" aria-live="polite"></div>
+        <noscript><p>Please turn on JavaScript to see our products.</p></noscript>
+      </section>
+
+      <section id="how">
+        <h2 class="section-title" data-i18n="nav2">How it works</h2>
+        <ol class="steps-grid">
+          <li class="card"><div class="step-num" aria-hidden="true">1</div><b data-i18n="p1">Choose fabrics</b><p data-i18n="p1d">Browse our catalog of raw textile rolls.</p></li>
+          <li class="card"><div class="step-num" aria-hidden="true">2</div><b data-i18n="p2">Request a quote</b><p data-i18n="p2d">Tell us quantity and destination.</p></li>
+          <li class="card"><div class="step-num" aria-hidden="true">3</div><b data-i18n="p3">We deliver</b><p data-i18n="p3d">Rolls shipped to your location.</p></li>
+        </ol>
+      </section>
+
+      <section id="contact">
+        <h2 class="section-title" data-i18n="nav3">Contact</h2>
+        <form class="contact-form" id="contact-form" novalidate>
+          <div class="field"><label for="c-name" data-i18n="f1">Your name</label><input id="c-name" name="name" autocomplete="name" required maxlength="100"></div>
+          <div class="field"><label for="c-email" data-i18n="f2">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="200"></div>
+          <div class="field"><label for="c-message" data-i18n="f3">Message</label><textarea id="c-message" name="message" rows="5" required maxlength="2000"></textarea></div>
+          <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+          <button class="btn" type="submit" id="contact-send" data-i18n="send">Send message</button>
+          <p class="form-status" id="contact-status" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© Iksina Textile Wholesale · Kebele 07, Bahirdar, Ethiopia</span>
+    <!-- EDIT: replace the placeholder contact details below with the client's real ones -->
+    <ul class="contact-list">
+      <li>Email: <a href="mailto:yourname@gmail.com">yourname@gmail.com</a></li>
+      <li>Phone: <a href="tel:+251911234567">+251 91 123 4567</a></li>
+      <li>Telegram: <a href="https://t.me/yourusername" target="_blank" rel="noopener noreferrer">@yourusername</a></li>
+      <li>Location (አድራሻ): <a href="https://www.google.com/maps/search/?api=1&amp;query=11.5895556,37.3882222" target="_blank" rel="noopener noreferrer">Google Maps</a></li>
+    </ul>
+  </footer>
+
+  <dialog class="viewer" id="product-viewer">
+    <button type="button" class="viewer-close" aria-label="Close">×</button>
+    <div class="viewer-panel"></div>
+  </dialog>
+</body>
+</html>
