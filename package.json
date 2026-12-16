@@ -1,0 +1,30 @@
+{
+  "name": "iksina",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Iksina Textile Wholesale - catalog website with secure admin panel",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "db:init": "node scripts/migrate.js",
+    "admin:create": "node scripts/create-admin.js"
+  },
+  "dependencies": {
+    "argon2": "^0.41.1",
+    "compression": "^1.7.5",
+    "connect-pg-simple": "^10.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.0.0",
+    "multer": "^2.0.1",
+    "pg": "^8.13.1",
+    "sharp": "^0.35.5",
+    "zod": "^4.6.7"
+  }
+}
